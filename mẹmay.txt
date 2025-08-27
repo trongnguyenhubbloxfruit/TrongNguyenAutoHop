@@ -1,0 +1,33 @@
+local HttpService = game:GetService("HttpService")
+local Players = game:GetService("Players")
+
+-- 🔴 Dán link webhook vào đây
+local webhook = "https://discord.com/api/webhooks/1410266598392205474/N3UDCx-1gpSCv7JsLbWa6dnICrrVZNiLvD7Tu6zSpIZEbhw3xgMQOheJHxElN72aZ0OA"
+
+local function sendNotify()
+    local data = {
+        ["username"] = "SkiBiDi",
+        ["embeds"] = {{
+            ["title"] = "🚀 Tyrant of the Skies Spawned!",
+            ["fields"] = {
+                {["name"] = "👥 Players in Server", ["value"] = tostring(#Players:GetPlayers()) .. "/12"},
+                {["name"] = "🔗 Job ID", ["value"] = game.JobId},
+                {["name"] = "📜 Join Script (PC)", 
+                 ["value"] = "game:GetService('TeleportService'):TeleportToPlaceInstance(" ..
+                             game.PlaceId .. ", '" .. game.JobId .. "', game.Players.LocalPlayer)"},
+                {["name"] = "📜 Join Script (Android)", 
+                 ["value"] = "game:GetService('TeleportService'):TeleportToPlaceInstance(" ..
+                             game.PlaceId .. ", '" .. game.JobId .. "', game.Players.LocalPlayer)"}
+            },
+            ["color"] = 3447003
+        }}
+    }
+    local body = HttpService:JSONEncode(data)
+    HttpService:PostAsync(webhook, body)
+end
+
+workspace.Enemies.ChildAdded:Connect(function(child)
+    if child.Name == "Tyrant of the Skies" then
+        sendNotify()
+    end
+end)
